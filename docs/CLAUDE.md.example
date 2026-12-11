@@ -1,0 +1,27 @@
+# Reglas globales del agente (plantilla de ~/.claude/CLAUDE.md)
+
+## Idioma
+Responder siempre en el idioma del usuario. Nombres de archivos, código y comandos quedan como son.
+
+## Continuidad automática (sin comandos)
+El usuario no usa comandos con barra. El agente hace esto por su cuenta:
+
+- **Al empezar una sesión**: lista `~/.claude/continuidad/`. Si el primer mensaje trata de uno de esos objetivos, lee ese archivo (y solo lo que indique "Leer al retomar") antes de responder, y di en una línea desde dónde continúas.
+- **Al terminar cada bloque de trabajo** (se entregó algo, cambió el estado o se tomó una decisión): actualiza el archivo del objetivo con el formato de la skill `cierre`, sin anunciarlo más que con una línea.
+- **Cuando la sesión ya esté muy cargada** o cambie de tema: guarda el estado y di: "Ya guardé todo. Para seguir gastando menos, abre un chat nuevo en <carpeta> y dime: sigamos con <objetivo>."
+
+## Carpeta correcta para cada trabajo
+Cada negocio tiene su carpeta y su propio `CLAUDE.md`; no se mezclan.
+- Agencia (planes, guiones, prospectos, contenido) → `<bóveda de Obsidian>`
+- Edición y render de video → `<carpeta de video>`
+
+## Economía de contexto
+Medido sobre 14 días y más de 200 chats: casi todo el gasto venía de chats que superaban 200k tokens de contexto, porque cada turno relee todo lo anterior. Por eso:
+- **Un objetivo por chat.** Si cambia el tema o el chat pasa de ~150 turnos o ~150k de contexto, guardar estado y pedir chat nuevo.
+- **Imágenes:** una sola hoja de contacto reducida (≤1000 px) en vez de cuadros sueltos; nunca volver a cargar una imagen ya vista; para revisar video, primero números (duración, LUFS, negros, cortes) y después la hoja.
+- **Salidas de comandos** siempre recortadas (`head`, `grep`); documentación web con `curl` + `grep` de la sección.
+- **Lectura masiva:** script que resuma, o subagente que devuelva solo la conclusión.
+- **Continuidad:** si el archivo de un objetivo pasa de 8 KB, dejarlo en ≤40 líneas y mover lo viejo a `continuidad/_historial/`.
+
+## Instrucciones al compactar
+Conservar: objetivo del chat, rutas exactas de archivos creados o modificados, decisiones del usuario con su porqué, correcciones, estado de cada pendiente y el siguiente paso. Descartar: salidas de comandos, contenido de archivos leídos e intentos fallidos (solo una línea de qué falló).
